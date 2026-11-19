@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title', 'Destinos')
+@section('topbar_title', 'Destinos')
+@section('content')
+<div class="page-head"><div><h1>Destinos</h1><div class="muted">Gerencie os registros de destinos.</div></div><a class="btn btn-primary" href="{{ route('destinos.create') }}">Novo registro</a></div>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Nome</th><th>Tipo</th><th>Saídas</th><th>Ações</th></tr></thead><tbody>@forelse($items as $item)<tr><td>{{ data_get($item, 'nome') instanceof \Carbon\CarbonInterface ? data_get($item, 'nome')->format('d/m/Y') : (data_get($item, 'nome') ?? '—') }}</td><td>{{ data_get($item, 'tipo') instanceof \Carbon\CarbonInterface ? data_get($item, 'tipo')->format('d/m/Y') : (data_get($item, 'tipo') ?? '—') }}</td><td>{{ data_get($item, 'saidas_count') instanceof \Carbon\CarbonInterface ? data_get($item, 'saidas_count')->format('d/m/Y') : (data_get($item, 'saidas_count') ?? '—') }}</td><td><div class="actions"><a class="btn btn-secondary" href="{{ route('destinos.show', $item) }}">Ver</a><a class="btn btn-secondary" href="{{ route('destinos.edit', $item) }}">Editar</a><form method="POST" action="{{ route('destinos.destroy', $item) }}" onsubmit="return confirm('Excluir este registro?')">@csrf @method('DELETE')<button class="btn btn-danger" type="submit">Excluir</button></form></div></td></tr>@empty<tr><td colspan="4" class="muted">Nenhum registro encontrado.</td></tr>@endforelse</tbody></table></div></div>
+@endsection

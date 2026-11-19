@@ -33,6 +33,11 @@ class Parto extends Model
         'total_mumificados' => 'integer',
     ];
 
+    public function reproducao()
+    {
+        return $this->belongsTo(Reproducao::class, 'reproducao_id');
+    }
+
     public function matriz()
     {
         return $this->belongsTo(Animal::class, 'matriz_id');

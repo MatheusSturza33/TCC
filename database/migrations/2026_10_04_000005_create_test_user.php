@@ -20,7 +20,7 @@ return new class extends Migration
         $now = now();
 
         DB::table('users')->updateOrInsert(
-            ['matricula' => 'ADMIN001'],
+            ['matricula' => '1234'],
             [
                 'name' => 'Administrador de Teste',
                 'email' => 'admin.teste@granja.local',
@@ -28,7 +28,7 @@ return new class extends Migration
                 'cpf' => null,
                 'perfil' => 'administrador',
                 'situacao' => 'ativo',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('admin'),
                 'remember_token' => null,
                 'created_at' => $now,
                 'updated_at' => $now,
@@ -42,7 +42,7 @@ return new class extends Migration
     public function down(): void
     {
         if (Schema::hasTable('users')) {
-            DB::table('users')->where('matricula', 'ADMIN001')->delete();
+            DB::table('users')->where('matricula', '1234')->delete();
         }
     }
 };

@@ -17,13 +17,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['matricula' => 'ADMIN001'],
+            ['matricula' => '1234'],
             [
                 'name' => 'Administrador de Teste',
                 'email' => 'admin.teste@granja.local',
                 'perfil' => 'administrador',
                 'situacao' => 'ativo',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('admin'),
             ]
         );
     }

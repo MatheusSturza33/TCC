@@ -1,1 +1,7 @@
-@include('shared.show')
+@extends('layouts.app')
+@section('title', 'Pesagem')
+@section('topbar_title', 'Pesagem')
+@section('content')
+<div class="page-head"><div><h1>Pesagem</h1><div class="muted">Detalhes do registro.</div></div><div class="actions"><a class="btn btn-secondary" href="{{ route('pesagens.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('pesagens.edit', $item) }}">Editar</a></div></div>
+<div class="card"><div class="detail-grid"><div class="detail"><strong>Animal</strong><span>{{ data_get($item, "animal.tatuagem") instanceof \Carbon\CarbonInterface ? data_get($item, "animal.tatuagem")->format("d/m/Y") : (data_get($item, "animal.tatuagem") ?? "—") }}</span></div><div class="detail"><strong>Fase</strong><span>{{ data_get($item, "fase") instanceof \Carbon\CarbonInterface ? data_get($item, "fase")->format("d/m/Y") : (data_get($item, "fase") ?? "—") }}</span></div><div class="detail"><strong>Data</strong><span>{{ data_get($item, "data") instanceof \Carbon\CarbonInterface ? data_get($item, "data")->format("d/m/Y") : (data_get($item, "data") ?? "—") }}</span></div><div class="detail"><strong>Peso (kg)</strong><span>{{ data_get($item, "peso_kg") instanceof \Carbon\CarbonInterface ? data_get($item, "peso_kg")->format("d/m/Y") : (data_get($item, "peso_kg") ?? "—") }}</span></div><div class="detail"><strong>GP (kg)</strong><span>{{ data_get($item, "gp_kg") instanceof \Carbon\CarbonInterface ? data_get($item, "gp_kg")->format("d/m/Y") : (data_get($item, "gp_kg") ?? "—") }}</span></div><div class="detail"><strong>GMD (kg/dia)</strong><span>{{ data_get($item, "gmd_kg") instanceof \Carbon\CarbonInterface ? data_get($item, "gmd_kg")->format("d/m/Y") : (data_get($item, "gmd_kg") ?? "—") }}</span></div></div></div>
+@endsection

@@ -2,64 +2,61 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Animal;
+use App\Models\Reproducao;
 use App\Models\ServicoReprodutivo;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ServicoReprodutivoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $items = ServicoReprodutivo::with(['reproducao.femea', 'reprodutor'])->orderByDesc('data')->get();
+
+        return view('servicos-reprodutivos.index', ['items' => $items, 'title' => 'Serviços reprodutivos']);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('servicos-reprodutivos.form', ['reproducoes' => Reproducao::with('femea')->orderByDesc('id')->get(), 'reprodutores' => Animal::where('sexo', 'M')->where('tipo', 'reprodutor')->where('situacao', 'ativo')->orderBy('tatuagem')->get(), 'title' => 'Novo serviço reprodutivo', 'action' => route('servicos-reprodutivos.store'), 'method' => 'POST']);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        ServicoReprodutivo::create($request->validate($this->rules()));
+
+        return redirect()->route('servicos-reprodutivos.index')->with('success', 'Serviço reprodutivo registrado com sucesso.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(ServicoReprodutivo $servicoReprodutivo)
     {
-        //
+        $servicoReprodutivo->load(['reproducao.femea', 'reprodutor']);
+
+        return view('servicos-reprodutivos.show', ['item' => $servicoReprodutivo, 'title' => 'Serviço reprodutivo']);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(ServicoReprodutivo $servicoReprodutivo)
     {
-        //
+        return view('servicos-reprodutivos.form', ['item' => $servicoReprodutivo, 'reproducoes' => Reproducao::with('femea')->orderByDesc('id')->get(), 'reprodutores' => Animal::where('sexo', 'M')->where('tipo', 'reprodutor')->orderBy('tatuagem')->get(), 'title' => 'Editar serviço reprodutivo', 'action' => route('servicos-reprodutivos.update', $servicoReprodutivo), 'method' => 'PUT']);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, ServicoReprodutivo $servicoReprodutivo)
     {
-        //
+        $servicoReprodutivo->update($request->validate($this->rules()));
+
+        return redirect()->route('servicos-reprodutivos.show', $servicoReprodutivo)->with('success', 'Serviço atualizado com sucesso.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(ServicoReprodutivo $servicoReprodutivo)
     {
-        //
+        $servicoReprodutivo->delete();
+
+        return redirect()->route('servicos-reprodutivos.index')->with('success', 'Serviço excluído com sucesso.');
+    }
+
+    private function rules(): array
+    {
+        return ['reproducao_id' => 'required|integer|exists:reproducoes,id', 'tipo' => ['required', Rule::in(['natural', 'inseminacao_artificial', 'monta'])], 'data' => 'required|date', 'reprodutor_id' => 'nullable|integer|exists:animais,id', 'numero_tentativa' => 'required|integer|min:1'];
     }
 }

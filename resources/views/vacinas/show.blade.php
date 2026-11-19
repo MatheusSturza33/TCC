@@ -1,1 +1,7 @@
-@include('shared.show')
+@extends('layouts.app')
+@section('title', 'Vacina')
+@section('topbar_title', 'Vacina')
+@section('content')
+<div class="page-head"><div><h1>Vacina</h1><div class="muted">Detalhes do registro.</div></div><div class="actions"><a class="btn btn-secondary" href="{{ route('vacinas.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('vacinas.edit', $item) }}">Editar</a></div></div>
+<div class="card"><div class="detail-grid"><div class="detail"><strong>Nome</strong><span>{{ data_get($item, "nome") instanceof \Carbon\CarbonInterface ? data_get($item, "nome")->format("d/m/Y") : (data_get($item, "nome") ?? "—") }}</span></div><div class="detail"><strong>Categoria</strong><span>{{ data_get($item, "categoria_animal") instanceof \Carbon\CarbonInterface ? data_get($item, "categoria_animal")->format("d/m/Y") : (data_get($item, "categoria_animal") ?? "—") }}</span></div><div class="detail"><strong>Fase</strong><span>{{ data_get($item, "fase_aplicacao") instanceof \Carbon\CarbonInterface ? data_get($item, "fase_aplicacao")->format("d/m/Y") : (data_get($item, "fase_aplicacao") ?? "—") }}</span></div><div class="detail"><strong>Intervalo</strong><span>{{ data_get($item, "intervalo_reforco") instanceof \Carbon\CarbonInterface ? data_get($item, "intervalo_reforco")->format("d/m/Y") : (data_get($item, "intervalo_reforco") ?? "—") }}</span></div><div class="detail"><strong>Ativa</strong><span>{{ data_get($item, "ativa") instanceof \Carbon\CarbonInterface ? data_get($item, "ativa")->format("d/m/Y") : (data_get($item, "ativa") ?? "—") }}</span></div></div></div>
+@endsection

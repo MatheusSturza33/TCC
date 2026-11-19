@@ -1,1 +1,7 @@
-@include('shared.index')
+@extends('layouts.app')
+@section('title', 'Alertas')
+@section('topbar_title', 'Alertas')
+@section('content')
+<div class="page-head"><div><h1>Alertas</h1><div class="muted">Consulte e gerencie os registros de alerta.</div></div><a class="btn btn-primary" href="{{ route('alertas.create') }}">Novo registro</a></div>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Tipo</th><th>Referência</th><th>Data prevista</th><th>Situação</th><th>Ações</th></tr></thead><tbody>@forelse($items as $item)<tr><td>{{ data_get($item, 'tipo') instanceof \Carbon\CarbonInterface ? data_get($item, 'tipo')->format('d/m/Y') : (data_get($item, 'tipo') ?? '—') }}</td><td>{{ data_get($item, 'referencia_id') instanceof \Carbon\CarbonInterface ? data_get($item, 'referencia_id')->format('d/m/Y') : (data_get($item, 'referencia_id') ?? '—') }}</td><td>{{ data_get($item, 'data_prevista') instanceof \Carbon\CarbonInterface ? data_get($item, 'data_prevista')->format('d/m/Y') : (data_get($item, 'data_prevista') ?? '—') }}</td><td>{{ data_get($item, 'situacao') instanceof \Carbon\CarbonInterface ? data_get($item, 'situacao')->format('d/m/Y') : (data_get($item, 'situacao') ?? '—') }}</td><td><div class="actions"><a class="btn btn-secondary" href="{{ route('alertas.show', $item) }}">Ver</a><a class="btn btn-secondary" href="{{ route('alertas.edit', $item) }}">Editar</a><form method="POST" action="{{ route('alertas.destroy', $item) }}" onsubmit="return confirm('Excluir este registro?')">@csrf @method('DELETE')<button class="btn btn-danger" type="submit">Excluir</button></form></div></td></tr>@empty<tr><td colspan="5" class="muted">Nenhum registro encontrado.</td></tr>@endforelse</tbody></table></div></div>
+@endsection

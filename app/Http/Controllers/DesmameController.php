@@ -2,64 +2,61 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Animal;
 use App\Models\Desmame;
 use Illuminate\Http\Request;
 
 class DesmameController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $items = Desmame::with(['matriz', 'usuario'])->orderByDesc('data_realizacao')->get();
+
+        return view('desmames.index', ['items' => $items, 'title' => 'Desmames']);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('desmames.form', ['matrizes' => Animal::where('sexo', 'F')->where('tipo', 'matriz')->where('situacao', 'ativo')->orderBy('tatuagem')->get(), 'title' => 'Novo desmame', 'action' => route('desmames.store'), 'method' => 'POST']);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate($this->rules());
+        $data['usuario_id'] = auth()->id();
+        Desmame::create($data);
+
+        return redirect()->route('desmames.index')->with('success', 'Desmame registrado com sucesso.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Desmame $desmame)
     {
-        //
+        $desmame->load(['matriz', 'usuario']);
+
+        return view('desmames.show', ['item' => $desmame, 'title' => 'Detalhes do desmame']);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Desmame $desmame)
     {
-        //
+        return view('desmames.form', ['item' => $desmame, 'matrizes' => Animal::where('sexo', 'F')->where('tipo', 'matriz')->orderBy('tatuagem')->get(), 'title' => 'Editar desmame', 'action' => route('desmames.update', $desmame), 'method' => 'PUT']);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Desmame $desmame)
     {
-        //
+        $desmame->update($request->validate($this->rules()));
+
+        return redirect()->route('desmames.show', $desmame)->with('success', 'Desmame atualizado com sucesso.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Desmame $desmame)
     {
-        //
+        $desmame->delete();
+
+        return redirect()->route('desmames.index')->with('success', 'Desmame excluído com sucesso.');
+    }
+
+    private function rules(): array
+    {
+        return ['matriz_id' => 'required|integer|exists:animais,id', 'data_realizacao' => 'required|date', 'total_leitoes_desmamados' => 'required|integer|min:0|max:10000', 'peso_medio_desmame_kg' => 'nullable|numeric|min:0.001|max:100'];
     }
 }

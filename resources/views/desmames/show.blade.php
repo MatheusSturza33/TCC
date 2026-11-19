@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title', 'Desmames')
+@section('topbar_title', 'Desmames')
+@section('content')
+<div class="page-head"><div><h1>Desmames</h1><div class="muted">Detalhes do registro.</div></div><div class="actions"><a class="btn btn-secondary" href="{{ route('desmames.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('desmames.edit', $item) }}">Editar</a></div></div>
+<div class="card"><div class="detail-grid"><div class="detail"><strong>Matriz</strong><span>{{ data_get($item, "matriz_id") instanceof \Carbon\CarbonInterface ? data_get($item, "matriz_id")->format("d/m/Y") : (data_get($item, "matriz_id") ?? "—") }}</span></div><div class="detail"><strong>Data</strong><span>{{ data_get($item, "data_realizacao") instanceof \Carbon\CarbonInterface ? data_get($item, "data_realizacao")->format("d/m/Y") : (data_get($item, "data_realizacao") ?? "—") }}</span></div><div class="detail"><strong>Leitões desmamados</strong><span>{{ data_get($item, "total_leitoes_desmamados") instanceof \Carbon\CarbonInterface ? data_get($item, "total_leitoes_desmamados")->format("d/m/Y") : (data_get($item, "total_leitoes_desmamados") ?? "—") }}</span></div><div class="detail"><strong>Peso médio (kg)</strong><span>{{ data_get($item, "peso_medio_desmame_kg") instanceof \Carbon\CarbonInterface ? data_get($item, "peso_medio_desmame_kg")->format("d/m/Y") : (data_get($item, "peso_medio_desmame_kg") ?? "—") }}</span></div></div></div>
+@endsection

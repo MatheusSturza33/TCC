@@ -74,8 +74,8 @@ O comando `php artisan key:generate` é obrigatório. Sem ele, o Laravel apresen
 
 A migration cria automaticamente um usuário administrador para testes:
 
-- **Matrícula:** `ADMIN001`
-- **Senha:** `password`
+- **Matrícula:** `1234`
+- **Senha:** `admin`
 
 Altere essa senha antes de utilizar o sistema em produção.
 

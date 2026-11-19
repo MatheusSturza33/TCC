@@ -1,1 +1,7 @@
-@include('shared.show')
+@extends('layouts.app')
+@section('title', 'Ficha atribuída')
+@section('topbar_title', 'Ficha atribuída')
+@section('content')
+<div class="page-head"><div><h1>Ficha atribuída</h1><div class="muted">Detalhes do registro.</div></div><div class="actions"><a class="btn btn-secondary" href="{{ route('matriz-plano.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('matriz-plano.edit', $item) }}">Editar</a></div></div>
+<div class="card"><div class="detail-grid"><div class="detail"><strong>Animal</strong><span>{{ data_get($item, "animal.tatuagem") instanceof \Carbon\CarbonInterface ? data_get($item, "animal.tatuagem")->format("d/m/Y") : (data_get($item, "animal.tatuagem") ?? "—") }}</span></div><div class="detail"><strong>Plano alimentar</strong><span>{{ data_get($item, "planoAlimentar.nome") instanceof \Carbon\CarbonInterface ? data_get($item, "planoAlimentar.nome")->format("d/m/Y") : (data_get($item, "planoAlimentar.nome") ?? "—") }}</span></div><div class="detail"><strong>Início</strong><span>{{ data_get($item, "data_inicio") instanceof \Carbon\CarbonInterface ? data_get($item, "data_inicio")->format("d/m/Y") : (data_get($item, "data_inicio") ?? "—") }}</span></div><div class="detail"><strong>Fim</strong><span>{{ data_get($item, "data_fim") instanceof \Carbon\CarbonInterface ? data_get($item, "data_fim")->format("d/m/Y") : (data_get($item, "data_fim") ?? "—") }}</span></div></div></div>
+@endsection

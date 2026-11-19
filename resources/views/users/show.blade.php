@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title', 'Usuários')
+@section('topbar_title', 'Usuários')
+@section('content')
+<div class="page-head"><div><h1>Usuários</h1><div class="muted">Detalhes do registro.</div></div><div class="actions"><a class="btn btn-secondary" href="{{ route('users.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('users.edit', $item) }}">Editar</a></div></div>
+<div class="card"><div class="detail-grid"><div class="detail"><strong>Nome</strong><span>{{ data_get($item, "name") instanceof \Carbon\CarbonInterface ? data_get($item, "name")->format("d/m/Y") : (data_get($item, "name") ?? "—") }}</span></div><div class="detail"><strong>Matrícula</strong><span>{{ data_get($item, "matricula") instanceof \Carbon\CarbonInterface ? data_get($item, "matricula")->format("d/m/Y") : (data_get($item, "matricula") ?? "—") }}</span></div><div class="detail"><strong>E-mail</strong><span>{{ data_get($item, "email") instanceof \Carbon\CarbonInterface ? data_get($item, "email")->format("d/m/Y") : (data_get($item, "email") ?? "—") }}</span></div><div class="detail"><strong>Perfil</strong><span>{{ data_get($item, "perfil") instanceof \Carbon\CarbonInterface ? data_get($item, "perfil")->format("d/m/Y") : (data_get($item, "perfil") ?? "—") }}</span></div><div class="detail"><strong>Situação</strong><span>{{ data_get($item, "situacao") instanceof \Carbon\CarbonInterface ? data_get($item, "situacao")->format("d/m/Y") : (data_get($item, "situacao") ?? "—") }}</span></div></div></div>
+@endsection

@@ -1,1 +1,7 @@
-@include('shared.show')
+@extends('layouts.app')
+@section('title', 'Período do plano')
+@section('topbar_title', 'Período do plano')
+@section('content')
+<div class="page-head"><div><h1>Período do plano</h1><div class="muted">Detalhes do registro.</div></div><div class="actions"><a class="btn btn-secondary" href="{{ route('periodos-plano.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('periodos-plano.edit', $item) }}">Editar</a></div></div>
+<div class="card"><div class="detail-grid"><div class="detail"><strong>Plano alimentar</strong><span>{{ data_get($item, "planoAlimentar.nome") instanceof \Carbon\CarbonInterface ? data_get($item, "planoAlimentar.nome")->format("d/m/Y") : (data_get($item, "planoAlimentar.nome") ?? "—") }}</span></div><div class="detail"><strong>Dia inicial</strong><span>{{ data_get($item, "dia_inicio") instanceof \Carbon\CarbonInterface ? data_get($item, "dia_inicio")->format("d/m/Y") : (data_get($item, "dia_inicio") ?? "—") }}</span></div><div class="detail"><strong>Dia final</strong><span>{{ data_get($item, "dia_fim") instanceof \Carbon\CarbonInterface ? data_get($item, "dia_fim")->format("d/m/Y") : (data_get($item, "dia_fim") ?? "—") }}</span></div><div class="detail"><strong>Quantidade/dia</strong><span>{{ data_get($item, "quantidade_kg_dia") instanceof \Carbon\CarbonInterface ? data_get($item, "quantidade_kg_dia")->format("d/m/Y") : (data_get($item, "quantidade_kg_dia") ?? "—") }}</span></div></div></div>
+@endsection

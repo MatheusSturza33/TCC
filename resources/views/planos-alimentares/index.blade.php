@@ -1,1 +1,7 @@
-@include('shared.index')
+@extends('layouts.app')
+@section('title', 'Fichas alimentares')
+@section('topbar_title', 'Fichas alimentares')
+@section('content')
+<div class="page-head"><div><h1>Fichas alimentares</h1><div class="muted">Consulte e gerencie os registros de plano alimentar.</div></div><a class="btn btn-primary" href="{{ route('planos-alimentares.create') }}">Novo registro</a></div>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Nome</th><th>Ativo</th><th>Observações</th><th>Ações</th></tr></thead><tbody>@forelse($items as $item)<tr><td>{{ data_get($item, 'nome') instanceof \Carbon\CarbonInterface ? data_get($item, 'nome')->format('d/m/Y') : (data_get($item, 'nome') ?? '—') }}</td><td>{{ data_get($item, 'ativo') instanceof \Carbon\CarbonInterface ? data_get($item, 'ativo')->format('d/m/Y') : (data_get($item, 'ativo') ?? '—') }}</td><td>{{ data_get($item, 'observacoes') instanceof \Carbon\CarbonInterface ? data_get($item, 'observacoes')->format('d/m/Y') : (data_get($item, 'observacoes') ?? '—') }}</td><td><div class="actions"><a class="btn btn-secondary" href="{{ route('planos-alimentares.show', $item) }}">Ver</a><a class="btn btn-secondary" href="{{ route('planos-alimentares.edit', $item) }}">Editar</a><form method="POST" action="{{ route('planos-alimentares.destroy', $item) }}" onsubmit="return confirm('Excluir este registro?')">@csrf @method('DELETE')<button class="btn btn-danger" type="submit">Excluir</button></form></div></td></tr>@empty<tr><td colspan="4" class="muted">Nenhum registro encontrado.</td></tr>@endforelse</tbody></table></div></div>
+@endsection
