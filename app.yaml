@@ -1,0 +1,15 @@
+kind: wasmer.io/App.v0
+owner: matheussturza33
+name: granja-suinos
+package: .
+
+capabilities:
+  database:
+    engine: mysql
+
+scaling:
+  mode: single_concurrency
+
+locality:
+  regions:
+    - fr-roub1
