@@ -70,6 +70,7 @@ class PlanoAlimentarController extends Controller
     {
         return [
             ['name' => 'nome', 'label' => 'Nome', 'type' => 'text', 'required' => true],
+            ['name' => 'tipo', 'label' => 'Tipo da ficha', 'type' => 'select', 'required' => true, 'options' => ['geral' => 'Geral', 'gestacao' => 'Gestação (exige dias 0 a 114)']],
             ['name' => 'observacoes', 'label' => 'Observações', 'type' => 'textarea', 'required' => false, 'full' => true],
             ['name' => 'ativo', 'label' => 'Ativa', 'type' => 'select', 'required' => true, 'options' => ['1' => 'Sim', '0' => 'Não']],
         ];
@@ -90,6 +91,7 @@ class PlanoAlimentarController extends Controller
     {
         return [
             'nome' => 'required|string|max:255',
+            'tipo' => 'required|in:geral,gestacao',
             'observacoes' => 'nullable|string|max:1000',
             'ativo' => 'required|boolean',
         ];

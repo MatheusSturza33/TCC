@@ -17,8 +17,12 @@
         <a class="nav-item {{ request()->routeIs('alertas.*') ? 'active' : '' }}" href="{{ route('alertas.index') }}"><span class="nav-icon">!</span>Alertas</a>
         <div class="nav-section">Rebanho</div>
         <a class="nav-item {{ request()->routeIs('animais.*') ? 'active' : '' }}" href="{{ route('animais.index') }}"><span class="nav-icon">●</span>Animais</a>
+        @if(auth()->user()?->perfil === 'administrador')
         <a class="nav-item {{ request()->routeIs('racas.*') ? 'active' : '' }}" href="{{ route('racas.index') }}"><span class="nav-icon">◇</span>Raças</a>
+        @endif
+        @if(auth()->user()?->perfil === 'administrador')
         <a class="nav-item" href="{{ route('localizacoes.index') }}"><span class="nav-icon">⌖</span>Localização</a>
+        @endif
         <a class="nav-item {{ request()->routeIs('movimentacoes.*') ? 'active' : '' }}" href="{{ route('movimentacoes.index') }}"><span class="nav-icon">⇄</span>Movimentações</a>
         <div class="nav-section">Reprodução</div>
         <a class="nav-item" href="{{ route('grupos-monta.index') }}"><span class="nav-icon">♧</span>Grupos de monta</a>
@@ -33,13 +37,15 @@
         <a class="nav-item {{ request()->routeIs('planos-alimentares.*') ? 'active' : '' }}" href="{{ route('planos-alimentares.index') }}"><span class="nav-icon">▤</span>Fichas alimentares</a>
         <a class="nav-item {{ request()->routeIs('periodos-plano.*') ? 'active' : '' }}" href="{{ route('periodos-plano.index') }}"><span class="nav-icon">◷</span>Módulos alimentares</a>
         <a class="nav-item {{ request()->routeIs('matriz-plano.*') ? 'active' : '' }}" href="{{ route('matriz-plano.index') }}"><span class="nav-icon">≡</span>Fichas atribuídas</a>
+        @if(auth()->user()?->perfil === 'administrador')
         <div class="nav-section">Administração</div>
         <a class="nav-item" href="{{ route('users.index') }}"><span class="nav-icon">♙</span>Usuários</a>
+        @endif
         <div class="sidebar-footer"><form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-secondary" style="width:100%" type="submit">Sair do sistema</button></form></div>
     </aside>
     <div class="main">
         <div class="topbar"><span class="topbar-title">@yield('topbar_title', 'Dashboard')</span><div class="user-chip"><span class="avatar">{{ strtoupper(substr(auth()->user()->name ?? 'AD',0,2)) }}</span><span>{{ auth()->user()->name ?? 'Administrador' }}</span></div></div>
-        <main class="content">@if(session('success'))<div class="alert">{{ session('success') }}</div>@endif @if(session('error'))<div class="alert" style="background:#fdecea;color:#c94543">{{ session('error') }}</div>@endif @if(($errors ?? new \Illuminate\Support\MessageBag())->any())<div class="alert" style="background:#fdecea;color:#c94543">Verifique os campos destacados.</div>@endif @yield('content')</main>
+        <main class="content">@if(session('success'))<div class="alert">{{ session('success') }}</div>@endif @if(session('error'))<div class="alert" style="background:#fdecea;color:#c94543">{{ session('error') }}</div>@endif @if(session('warning'))<div class="alert" style="background:#fff4e0;color:#9a6200">{{ session('warning') }}</div>@endif @if(($errors ?? new \Illuminate\Support\MessageBag())->any())<div class="alert" style="background:#fdecea;color:#c94543">Verifique os campos destacados.</div>@endif @yield('content')</main>
     </div>
 </div>
 </body>

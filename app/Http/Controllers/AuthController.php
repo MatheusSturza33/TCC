@@ -7,9 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    /**
-     * Exibe o formulário de login.
-     */
+    
     public function loginForm()
     {
         if (Auth::check()) {
@@ -19,9 +17,7 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Autentica o usuário pela matrícula e senha.
-     */
+    
     public function login(Request $request)
     {
         $validated = $request->validate([
@@ -52,9 +48,7 @@ class AuthController extends Controller
             ->with('success', 'Login realizado com sucesso.');
     }
 
-    /**
-     * Encerra a sessão autenticada.
-     */
+    
     public function logout(Request $request)
     {
         Auth::logout();

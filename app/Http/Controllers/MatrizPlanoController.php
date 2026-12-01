@@ -24,6 +24,7 @@ class MatrizPlanoController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate($this->rules());
+        $this->validarCobertura((int) $data['plano_alimentar_id']);
         $data['usuario_id'] = auth()->id();
         MatrizPlano::create($data);
 
@@ -44,7 +45,9 @@ class MatrizPlanoController extends Controller
 
     public function update(Request $request, MatrizPlano $matrizPlano)
     {
-        $matrizPlano->update($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+        $this->validarCobertura((int) $data['plano_alimentar_id']);
+        $matrizPlano->update($data);
 
         return redirect()->route('matriz-plano.index')->with('success', 'Atribuição atualizada com sucesso.');
     }
@@ -54,6 +57,24 @@ class MatrizPlanoController extends Controller
         $matrizPlano->delete();
 
         return redirect()->route('matriz-plano.index')->with('success', 'Atribuição excluída com sucesso.');
+    }
+
+
+    private function validarCobertura(int $planoId): void
+    {
+        $plano = PlanoAlimentar::find($planoId);
+
+        if (! $plano || ! $plano->exigeCoberturaGestacao()) {
+            return;
+        }
+
+        $mensagem = $plano->mensagemCobertura();
+
+        if ($mensagem !== null) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'plano_alimentar_id' => $mensagem,
+            ]);
+        }
     }
 
     private function formData(?MatrizPlano $item = null): array

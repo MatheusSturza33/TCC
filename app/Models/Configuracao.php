@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Configuracao extends Model
 {
@@ -17,4 +17,11 @@ class Configuracao extends Model
         'chave',
         'valor',
     ];
+
+    public static function valor(string $chave, mixed $padrao = null): mixed
+    {
+        $registro = static::query()->where('chave', $chave)->first();
+
+        return $registro?->valor ?? $padrao;
+    }
 }

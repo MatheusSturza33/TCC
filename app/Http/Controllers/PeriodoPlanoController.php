@@ -25,9 +25,11 @@ class PeriodoPlanoController extends Controller
     {
         $data = $request->validate($this->rules());
         $this->validarConflito($data);
-        PeriodoPlano::create($data);
+        $periodo = PeriodoPlano::create($data);
 
-        return redirect()->route('periodos-plano.index')->with('success', 'Módulo alimentar criado com sucesso.');
+        return redirect()->route('periodos-plano.index')
+            ->with('success', 'Módulo alimentar criado com sucesso.')
+            ->with('warning', $this->avisoCobertura($periodo->planoAlimentar));
     }
 
     public function show(PeriodoPlano $periodoPlano)
@@ -48,7 +50,9 @@ class PeriodoPlanoController extends Controller
         $this->validarConflito($data, $periodoPlano);
         $periodoPlano->update($data);
 
-        return redirect()->route('periodos-plano.index')->with('success', 'Módulo alimentar atualizado com sucesso.');
+        return redirect()->route('periodos-plano.index')
+            ->with('success', 'Módulo alimentar atualizado com sucesso.')
+            ->with('warning', $this->avisoCobertura($periodoPlano->fresh()->planoAlimentar));
     }
 
     public function destroy(PeriodoPlano $periodoPlano)
@@ -73,6 +77,16 @@ class PeriodoPlanoController extends Controller
             'planos' => $planos,
             'fields' => $fields,
         ];
+    }
+
+
+    private function avisoCobertura(?PlanoAlimentar $plano): ?string
+    {
+        if (! $plano || ! $plano->exigeCoberturaGestacao()) {
+            return null;
+        }
+
+        return $plano->mensagemCobertura();
     }
 
     private function validarConflito(array $data, ?PeriodoPlano $atual = null): void

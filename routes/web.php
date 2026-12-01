@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AlertaController;
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalPartoController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AnimalRacaController;
 use App\Http\Controllers\AplicacaoVacinaController;
 use App\Http\Controllers\ConfiguracaoController;
@@ -35,9 +36,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource(
         'servicos-reprodutivos',
@@ -58,20 +57,12 @@ Route::middleware('auth')->group(function () {
         MatrizPlanoController::class
     );
 
-    Route::resource(
-        'configuracoes',
-        ConfiguracaoController::class
-    );
-
     Route::resource('animais', AnimalController::class);
-    Route::resource('racas', RacaController::class);
     Route::resource('animal-racas', AnimalRacaController::class);
-    Route::resource('localizacoes', LocalizacaoController::class)
-        ->parameters(['localizacoes' => 'localizacao']);
     Route::resource('movimentacoes', MovimentacaoController::class)
         ->only(['index', 'create', 'store', 'show']);
-    Route::resource('destinos', DestinoController::class);
-    Route::resource('grupos-monta', GrupoMontaController::class);
+    Route::resource('grupos-monta', GrupoMontaController::class)
+    ->parameters(['grupos-monta' => 'grupoMonta']);
     Route::post('reproducoes/{reproducao}/confirmar', [ReproducaoController::class, 'confirmar'])
         ->name('reproducoes.confirmar');
     Route::post('reproducoes/{reproducao}/cancelar', [ReproducaoController::class, 'cancelar'])
@@ -88,5 +79,12 @@ Route::middleware('auth')->group(function () {
     Route::resource('saidas', SaidaController::class);
     Route::resource('vacinas', VacinaController::class);
     Route::resource('alertas', AlertaController::class);
-    Route::resource('users', UserController::class);
+    Route::middleware('perfil:administrador')->group(function () {
+        Route::resource('users', UserController::class);
+        Route::resource('configuracoes', ConfiguracaoController::class);
+        Route::resource('racas', RacaController::class);
+        Route::resource('localizacoes', LocalizacaoController::class)
+            ->parameters(['localizacoes' => 'localizacao']);
+        Route::resource('destinos', DestinoController::class);
+    });
 });

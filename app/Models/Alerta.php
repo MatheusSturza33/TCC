@@ -26,6 +26,16 @@ class Alerta extends Model
         'referencia_id' => 'integer',
     ];
 
+    public function descricao(): string
+    {
+        return app(\App\Services\AlertaService::class)->descricao($this);
+    }
+
+    public function urgente(): bool
+    {
+        return app(\App\Services\AlertaService::class)->urgente($this);
+    }
+
     public function usuario()
     {
         return $this->belongsTo(

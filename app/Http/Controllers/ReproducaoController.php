@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Animal;
 use App\Models\Reproducao;
+use App\Services\ParentescoService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -38,9 +39,11 @@ class ReproducaoController extends Controller
         $data['previsao_parto'] = $this->calcularPrevisaoParto($data['data_primeiro_servico']);
         $data['usuario_id'] = auth()->id();
 
-        Reproducao::create($data);
+        $reproducao = Reproducao::create($data);
 
-        return redirect()->route('reproducoes.index')->with('success', 'Tentativa de reprodução lançada com sucesso.');
+        return redirect()->route('reproducoes.index')
+            ->with('success', 'Tentativa de reprodução lançada com sucesso.')
+            ->with('warning', $this->avisoParentesco($reproducao));
     }
 
     public function show(Reproducao $reproducao)
@@ -80,7 +83,8 @@ class ReproducaoController extends Controller
         $reproducao->update($data);
 
         return redirect()->route('reproducoes.show', $reproducao)
-            ->with('success', 'Tentativa de reprodução atualizada com sucesso.');
+            ->with('success', 'Tentativa de reprodução atualizada com sucesso.')
+            ->with('warning', $this->avisoParentesco($reproducao->fresh()));
     }
 
     public function confirmar(Reproducao $reproducao)
@@ -174,6 +178,15 @@ class ReproducaoController extends Controller
                     ->where('situacao', 'ativo')),
             ],
         ];
+    }
+
+
+    private function avisoParentesco(Reproducao $reproducao): ?string
+    {
+        $reproducao->loadMissing(['femea', 'reprodutor']);
+
+        return app(ParentescoService::class)
+            ->alertar($reproducao, $reproducao->femea, $reproducao->reprodutor);
     }
 
     private function calcularPrevisaoParto(string $dataServico): string

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Animal;
 use App\Models\Reproducao;
 use App\Models\ServicoReprodutivo;
+use App\Services\ParentescoService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -24,9 +25,11 @@ class ServicoReprodutivoController extends Controller
 
     public function store(Request $request)
     {
-        ServicoReprodutivo::create($request->validate($this->rules()));
+        $servico = ServicoReprodutivo::create($request->validate($this->rules()));
 
-        return redirect()->route('servicos-reprodutivos.index')->with('success', 'Serviço reprodutivo registrado com sucesso.');
+        return redirect()->route('servicos-reprodutivos.index')
+            ->with('success', 'Serviço reprodutivo registrado com sucesso.')
+            ->with('warning', $this->avisoParentesco($servico));
     }
 
     public function show(ServicoReprodutivo $servicoReprodutivo)
@@ -45,7 +48,9 @@ class ServicoReprodutivoController extends Controller
     {
         $servicoReprodutivo->update($request->validate($this->rules()));
 
-        return redirect()->route('servicos-reprodutivos.show', $servicoReprodutivo)->with('success', 'Serviço atualizado com sucesso.');
+        return redirect()->route('servicos-reprodutivos.show', $servicoReprodutivo)
+            ->with('success', 'Serviço atualizado com sucesso.')
+            ->with('warning', $this->avisoParentesco($servicoReprodutivo->fresh()));
     }
 
     public function destroy(ServicoReprodutivo $servicoReprodutivo)
@@ -53,6 +58,18 @@ class ServicoReprodutivoController extends Controller
         $servicoReprodutivo->delete();
 
         return redirect()->route('servicos-reprodutivos.index')->with('success', 'Serviço excluído com sucesso.');
+    }
+
+    private function avisoParentesco(ServicoReprodutivo $servico): ?string
+    {
+        $servico->loadMissing(['reproducao.femea', 'reprodutor']);
+
+        if (! $servico->reproducao) {
+            return null;
+        }
+
+        return app(ParentescoService::class)
+            ->alertar($servico->reproducao, $servico->reproducao->femea, $servico->reprodutor);
     }
 
     private function rules(): array
