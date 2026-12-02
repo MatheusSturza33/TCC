@@ -115,7 +115,7 @@ class AnimalController extends Controller
             'item' => $animal,
             'title' => $animal ? 'Editar animal' : 'Novo animal',
             'route' => 'animais',
-            'action' => $animal ? route('animais.update', $animal) : route('animais.store'),
+            'action' => $animal ? route('animais.update', ['animal' => $animal->id]) : route('animais.store'),
             'method' => $animal ? 'PUT' : 'POST',
             'racas' => Raca::query()->orderBy('nome')->get(),
             'localizacoes' => Localizacao::query()->orderBy('nome')->get(),
