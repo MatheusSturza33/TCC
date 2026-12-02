@@ -38,9 +38,9 @@
                         <td><span class="badge {{ $item->situacao === 'ativo' ? 'badge-green' : 'badge-gray' }}">{{ ucfirst($item->situacao) }}</span></td>
                         <td>
                             <div class="actions">
-                                <a class="btn btn-secondary" href="{{ route('animais.show', $item) }}">Ver</a>
-                                <a class="btn btn-secondary" href="{{ route('animais.edit', $item) }}">Editar</a>
-                                <form method="POST" action="{{ route('animais.destroy', $item) }}" onsubmit="return confirm('Excluir este animal?')">
+                                <a class="btn btn-secondary" href="{{ route('animais.show', ['animal' => $item->id]) }}">Ver</a>
+                                <a class="btn btn-secondary" href="{{ route('animais.edit', ['animal' => $item->id]) }}">Editar</a>
+                                <form method="POST" action="{{ route('animais.destroy', ['animal' => $item->id]) }}" onsubmit="return confirm('Excluir este animal?')">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-danger" type="submit">Excluir</button>
                                 </form>
