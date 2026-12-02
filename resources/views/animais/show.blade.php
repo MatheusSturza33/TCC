@@ -23,8 +23,8 @@
             'Estado reprodutivo' => $item->estado_reprodutivo ? ucfirst($item->estado_reprodutivo) : 'Não informado',
             'Nascimento' => $item->data_nascimento?->format('d/m/Y') ?? 'Não informado',
             'Localização' => $item->localizacaoAtual?->nome ?? 'Não informado',
-            'Pai' => $item->pai_nome ?: 'Não informado',
-            'Mãe' => $item->mae_nome ?: 'Não informado',
+            'Pai' => $item->pai?->tatuagem ?: ($item->pai_nome ?: 'Não informado'),
+            'Mãe' => $item->mae?->tatuagem ?: ($item->mae_nome ?: 'Não informado'),
         ] as $label => $value)
             <div class="detail"><strong>{{ $label }}</strong>{{ $value ?: 'Não informado' }}</div>
         @endforeach
