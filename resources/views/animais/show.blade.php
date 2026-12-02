@@ -6,7 +6,7 @@
 @section('content')
 <div class="page-head">
     <div><h1>Animal #{{ $item->id }}</h1><div class="muted">{{ $item->tatuagem }}</div></div>
-    <div class="actions"><a class="btn btn-secondary" href="{{ route('animais.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('animais.edit', $item) }}">Editar</a></div>
+    <div class="actions"><a class="btn btn-secondary" href="{{ route('animais.index') }}">Voltar</a><a class="btn btn-primary" href="{{ route('animais.edit', ['animal' => $item->id]) }}">Editar</a></div>
 </div>
 
 <div class="card">
