@@ -34,7 +34,10 @@
                                 <span class="muted">Não informada</span>
                             @endforelse
                         </td>
-                        <td><div>{{ $item->pai_nome ?: '—' }}</div><div class="muted">{{ $item->mae_nome ?: '—' }}</div></td>
+                        <td>
+                            <div>{{ $item->pai?->tatuagem ?: ($item->pai_nome ?: '—') }}</div>
+                            <div class="muted">{{ $item->mae?->tatuagem ?: ($item->mae_nome ?: '—') }}</div>
+                        </td>
                         <td><span class="badge {{ $item->situacao === 'ativo' ? 'badge-green' : 'badge-gray' }}">{{ ucfirst($item->situacao) }}</span></td>
                         <td>
                             <div class="actions">
