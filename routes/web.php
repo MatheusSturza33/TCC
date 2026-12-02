@@ -57,7 +57,8 @@ Route::middleware('auth')->group(function () {
         MatrizPlanoController::class
     );
 
-    Route::resource('animais', AnimalController::class);
+   Route::resource('animais', AnimalController::class)
+    ->parameters(['animais' => 'animal']);
     Route::resource('animal-racas', AnimalRacaController::class);
     Route::resource('movimentacoes', MovimentacaoController::class)
         ->only(['index', 'create', 'store', 'show']);
